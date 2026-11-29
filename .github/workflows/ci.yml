@@ -46,11 +46,11 @@ jobs:
 
       - name: Option 3 - Python tests with pytest coverage
         run: |
-          python -m pytest tests -v --cov=./ --cov-report=xml:pytest-coverage.xml
+          python -m pytest tests -v --cov --cov-report=xml:pytest-coverage.xml
 
       - name: Option 4 - Python tests with unittest coverage
         run: |
-          python -m coverage run --source=./ -m unittest discover tests -v && python -m coverage xml -o unittest-coverage.xml
+          python -m coverage run -m unittest discover tests -v && python -m coverage xml -o unittest-coverage.xml
 
       - name: Run CLI tests
         run: |
