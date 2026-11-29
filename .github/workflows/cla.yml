@@ -15,6 +15,7 @@ on:
       - synchronize
 
 permissions:
+  contents: read # Compare commit pages in private repositories
   actions: write
   pull-requests: write
 
