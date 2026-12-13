@@ -8,7 +8,7 @@
 # - [build-system]: Specifies the build requirements and backend (e.g., setuptools, wheel).
 # - [project]: Includes details like name, version, description, authors, dependencies and more.
 # - [project.optional-dependencies]: Provides additional, optional packages for extended features.
-# - [tool.*]: Configures settings for various tools (pytest, yapf, etc.) used in the project.
+# - [tool.*]: Configures settings for various tools (setuptools, pytest, coverage, ruff) used in the project.
 
 # Installation:
 # The Template library can be installed using the command: 'pip install git+https://github.com/ultralytics/template.git'
