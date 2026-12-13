@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
+New Ultralytics Python repos are created from this template.
 
 ## Core Principles (CRITICAL)
 
@@ -29,25 +29,30 @@ After opening a PR:
 ## Commands
 
 ```bash
-uv pip install -e ".[dev]" # install for development
-
-pytest tests -v                                            # run tests (pytest)
-pytest tests/test_with_pytest.py::test_add_numbers -v      # run one test
-python -m unittest discover tests -v                       # run tests (unittest)
-pytest tests -v --cov --cov-report=xml:pytest-coverage.xml # coverage (CI command)
-example-cli-command                                        # run the example CLI entry point
-
-ruff format . && ruff check --fix . # format/lint (uv pip install ruff; config in pyproject.toml)
+uv pip install -e ".[dev]"
+python -m pytest tests -v
+python -m pytest tests/test_with_pytest.py::test_add_numbers -v # one test
+python -m unittest discover tests -v
+example-cli-command                                              # CLI entry point
+uv pip install ultralytics-actions && ultralytics-actions-format # the bot's Ruff, docstring, Prettier and codespell pass
 ```
 
-CI matrix: Python 3.9/3.13/3.15 × ubuntu/macos/windows. CI runs the tests four ways — pytest and unittest, each with and without coverage — plus the CLI entry point, so tests must pass under both runners.
+CI (`ci.yml`): Python 3.9/3.13/3.15 on Ubuntu, macOS and Windows; pytest and unittest each run with and without coverage, so tests must pass under both runners. `requires-python = ">=3.9"`: `X | Y` hints need `from __future__ import annotations`.
 
-## Architecture
+## Where to look
 
-This is the Ultralytics template for new Python packages — a minimal, fully wired example meant to be copied and adapted. `template/` is the package: `__init__.py` holds `__version__` (read by setuptools dynamic versioning in `pyproject.toml`), and `module1.py` holds the example `add_numbers()`/`main()` backing the `example-cli-command` entry point in `[project.scripts]`. `tests/` demonstrates the same tests in both pytest style (`test_with_pytest.py`) and unittest style (`test_with_unittest.py`). `format.yml` runs Ultralytics Actions on PRs (Ruff, Prettier, codespell, link checks, AI labels/summaries) and commits fixes back to the PR branch. `publish.yml` tags, releases, and (optionally) publishes to PyPI when `__version__` is bumped on `main`; its `check` job intentionally omits the `github.actor` maintainer gate that product repos keep for security, because a fork supplies its own.
+- `template/__init__.py` → `__version__` (setuptools dynamic version); `template/module1.py` → example code and `main()`, the `example-cli-command` script.
+- `tests/` → the same cases in pytest and unittest style.
+- `.github/workflows/` → `ci.yml` tests and Codecov; `format.yml` Ultralytics Actions; `publish.yml` tag, release and optional PyPI.
 
 ## Conventions
 
-- Ultralytics-owned PyPI packages use `MAJOR.MINOR.PATCH` versions only; no suffixes.
-- License headers (`# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license`) are added automatically by Ultralytics Actions — don't add or revert them manually.
-- Google-style docstrings, `from __future__ import annotations` for modern type hints, line length 120; formatting is auto-applied by `format.yml`.
+- `__version__` is `MAJOR.MINOR.PATCH`, no suffixes; changing it on `main` makes `publish.yml` tag and release.
+- License headers are added by Ultralytics Actions; don't add or revert them by hand.
+- Google-style docstrings, line length 120; `format.yml` commits formatting fixes to PRs.
+- The package name `template` recurs in `pyproject.toml` (name, scripts, setuptools, coverage `source`), `publish.yml`, the `ci.yml` Codecov flag and test imports; rename all together.
+
+## Pitfalls
+
+- `publish.yml` releases when `__version__` changes in the pushed diff, not by checking PyPI (`template` there is an unrelated package), and its PyPI upload is commented out. Its `check` job deliberately omits the `github.actor` maintainer gate of product repos. Don't flag either.
+- pytest `addopts` has `--doctest-modules`: docstring examples in `tests/` run in CI; those in `template/` run only under a bare `pytest`.

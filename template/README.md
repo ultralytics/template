@@ -10,7 +10,7 @@ Our project follows a clean and organized structure to promote maintainability a
 
 - **Root Organization**: Python [modules and sub-packages](https://docs.python.org/3/tutorial/modules.html) are organized directly within this root source directory.
 - **Dedicated Folders**: Each significant feature or component typically resides in its own dedicated folder (sub-package) or file (module).
-- **Configuration**: The [`pyproject.toml`](https://packaging.python.org/en/latest/specifications/pyproject-toml/) file, located at the project's root (outside this source directory), defines packaging, dependencies, and project metadata according to [PEP 621](https://peps.python.org/pep-0621/). You can find details on Ultralytics configuration options in our [docs](https://docs.ultralytics.com/usage/cfg).
+- **Configuration**: The [`pyproject.toml`](https://packaging.python.org/en/latest/specifications/pyproject-toml/) file, located at the project's root (outside this source directory), defines packaging, dependencies, and project metadata according to [PEP 621](https://peps.python.org/pep-0621/).
 
 ## 📝 Guidelines
 
