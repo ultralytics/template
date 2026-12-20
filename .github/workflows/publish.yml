@@ -39,26 +39,33 @@ jobs:
       # with the PyPI version check used in
       # https://github.com/ultralytics/mkdocs/blob/main/.github/workflows/publish.yml:
       #
-      # - id: check_pypi
+      # - id: check_version
       #   shell: python
+      #   env:
+      #     PYPI_DISPATCH: ${{ github.event.inputs.pypi }}
       #   run: |
       #     import os
       #     from actions.utils import check_pypi_version
       #     local_version, online_version, publish = check_pypi_version()
-      #     os.system(f'echo "increment={publish}" >> $GITHUB_OUTPUT')
-      #     os.system(f'echo "current_tag=v{local_version}" >> $GITHUB_OUTPUT')
-      #     os.system(f'echo "previous_tag=v{online_version}" >> $GITHUB_OUTPUT')
+      #     publish = publish or os.environ.get("PYPI_DISPATCH") == "true"  # manual recovery re-run
+      #     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+      #         f.write(f"increment={publish}\ncurrent_tag=v{local_version}\n")
+      #         if online_version and online_version != local_version:  # empty on recovery re-runs to fall back cleanly
+      #             f.write(f"previous_tag=v{online_version}\n")
       #     if publish:
-      #         print('Ready to publish new version to PyPI ✅.')
+      #         print("Ready to publish new version to PyPI ✅.")
       - id: check_version
         env:
           BASE: ${{ github.event.before }}
           PYPI_DISPATCH: ${{ github.event.inputs.pypi }}
         run: |
           if [ -z "$BASE" ] || ! git cat-file -e "$BASE" 2>/dev/null; then
-            BASE=$(git rev-parse HEAD~1)
+            BASE=$(git rev-parse HEAD~1 2>/dev/null) || BASE=""
           fi
-          OLD_VERSION=$(git show "$BASE:template/__init__.py" | sed -n 's/^__version__ = "\(.*\)"$/\1/p')
+          OLD_VERSION=""
+          if [ -n "$BASE" ] && git cat-file -e "$BASE:template/__init__.py" 2>/dev/null; then
+            OLD_VERSION=$(git show "$BASE:template/__init__.py" | sed -n 's/^__version__ = "\(.*\)"$/\1/p')
+          fi
           NEW_VERSION=$(python -c 'import template; print(template.__version__)')
           if [ "$NEW_VERSION" != "$OLD_VERSION" ] && [ -z "$(git tag -l "v$NEW_VERSION")" ]; then
             INCREMENT=True
@@ -71,7 +78,9 @@ jobs:
           {
             echo "increment=$INCREMENT"
             echo "current_tag=v$NEW_VERSION"
-            echo "previous_tag=v$OLD_VERSION"
+            if [ -n "$OLD_VERSION" ] && [ "$OLD_VERSION" != "$NEW_VERSION" ]; then
+              echo "previous_tag=v$OLD_VERSION"
+            fi
           } >> "$GITHUB_OUTPUT"
       - name: Tag and Release
         if: steps.check_version.outputs.increment == 'True'
@@ -127,6 +136,8 @@ jobs:
           name: dist
           path: dist/
       # - uses: pypa/gh-action-pypi-publish@release/v1
+      #   with:
+      #     skip-existing: true # tolerate recovery re-runs after partial failures
 
   sbom:
     needs: [check, build, publish]
@@ -145,9 +156,10 @@ jobs:
           path: ${{ env.VIRTUAL_ENV }}
         env:
           SYFT_SOURCE_NAME: ${{ github.repository }} # name the SBOM after the repo, not the venv path
-      - run: gh release upload ${{ needs.check.outputs.current_tag }} sbom.spdx.json --clobber
+      - run: gh release upload "$TAG" sbom.spdx.json --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.check.outputs.current_tag }}
 
   notify:
     needs: [check, publish, sbom]
