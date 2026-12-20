@@ -39,7 +39,7 @@ jobs:
       # with the PyPI version check used in
       # https://github.com/ultralytics/mkdocs/blob/main/.github/workflows/publish.yml:
       #
-      # - id: check_pypi
+      # - id: check_version
       #   shell: python
       #   env:
       #     PYPI_DISPATCH: ${{ github.event.inputs.pypi }}
