@@ -20,7 +20,7 @@ NEVER push to `main`. NEVER force push. Always start work in a new git worktree 
 
 After opening a PR:
 
-1. Wait for the automated PR review and auto-format commit from Ultralytics Actions (`format.yml`), then pull and address every finding.
+1. Wait for the automated PR review and auto-format commit from the Ultralytics GitHub App, then pull and address every finding.
 2. Review the full diff in-session against the Core Principles, performance, and the review gate above, then batch the fixes into one commit and push. After each round of bot or human commits, pull and resume the same reviewer on `<last-reviewed-sha>..HEAD` plus anything that delta could have invalidated. Repeat until the local head matches the live head.
 3. Hand off or merge only on a clean final pass: one cold full-diff review returning LGTM with no findings, on a head that is still live at merge time.
 4. Never fight other commits: Ultralytics Actions pushes auto-format and header commits, and multiple users may work on the same PR. `git pull --rebase` before pushing; never reset or revert commits you did not author.
@@ -43,13 +43,13 @@ CI (`ci.yml`): Python 3.9/3.13/3.15 on Ubuntu, macOS and Windows; pytest and uni
 
 - `template/__init__.py` → `__version__` (setuptools dynamic version); `template/module1.py` → example code and `main()`, the `example-cli-command` script.
 - `tests/` → the same cases in pytest and unittest style.
-- `.github/workflows/` → `ci.yml` tests and Codecov; `format.yml` Ultralytics Actions; `publish.yml` tag, release and optional PyPI.
+- `.github/workflows/` → `ci.yml` tests and Codecov; `publish.yml` tag, release and optional PyPI.
 
 ## Conventions
 
 - `__version__` is `MAJOR.MINOR.PATCH`, no suffixes; changing it on `main` makes `publish.yml` tag and release.
 - License headers are added by Ultralytics Actions; don't add or revert them by hand.
-- Google-style docstrings, line length 120; `format.yml` commits formatting fixes to PRs.
+- Google-style docstrings, line length 120; the Ultralytics GitHub App commits formatting fixes to PRs.
 - The package name `template` recurs in `pyproject.toml` (name, scripts, setuptools, coverage `source`), `publish.yml`, the `ci.yml` Codecov flag and test imports; rename all together.
 
 ## Pitfalls
