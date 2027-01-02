@@ -72,9 +72,9 @@ For projects requiring detailed documentation beyond the README, the `docs/` dir
 Kickstart your new Python project using this template with these steps:
 
 1.  **Create Your Repository**: Use this template on GitHub by clicking the "Use this template" button to generate a new repository for your project. Learn more about [creating a repository from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
-2.  **Customize**: Tailor the template files (`pyproject.toml`, `README.md`, `.github/workflows/*.yml`, etc.) to match your specific project's name, goals, and requirements.
+2.  **Customize**: Work through [After copying this template](AGENTS.md#after-copying-this-template) in `AGENTS.md`, which lists what to rename and replace and what to check before the first release.
 3.  **Develop**: Begin adding your source code into the `your_package_name/` (or `src/`) directory and write corresponding tests in the `tests/` directory.
-4.  **Document**: Update this `README.md` thoroughly and, if needed, populate the `docs/` directory with more extensive documentation.
+4.  **Document**: If needed, populate the `docs/` directory with more extensive documentation.
 5.  **Integrate**: Leverage the pre-configured GitHub Actions for automated testing, linting, and other [CI/CD](https://www.ultralytics.com/glossary/continuous-integration-ci) processes to maintain code quality.
 
 ## 🔧 Utilizing the Template
@@ -82,7 +82,6 @@ Kickstart your new Python project using this template with these steps:
 For Ultralytics team members and external contributors:
 
 - Clone the newly created repository based on this template to start working on the project locally.
-- Ensure the `README.md` is updated to accurately reflect the project's purpose, usage, and specifics.
 - Remove or modify optional components (like `Dockerfile`, `environment.yml`) based on the project's deployment and dependency management strategy.
 
 With this template, Ultralytics aims to foster a culture of excellence and uniformity in Python software development, ensuring every project starts on a solid foundation aligned with industry standards and organizational best practices. For insights into managing ML projects, explore our [MLOps guide](https://www.ultralytics.com/glossary/machine-learning-operations-mlops).
