@@ -1,3 +1,5 @@
+# AGENTS.md
+
 ## Core Principles
 
 **Delete > Replace > Add.** The best change removes code, the next best edits what exists, and new code is the last resort, because every line kept costs review, maintenance and runtime. Duplicated code, and work spent improving code that should not exist, are our most common failures. Apply these to code you write and to code you review:
